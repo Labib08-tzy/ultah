@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import { SceneShell } from '../../components/layout/SceneShell'
 import { Backdrop } from '../../components/layout/Backdrop'
 import { Particles } from '../../components/animations/Particles'
-import { Butterfly } from '../../components/illustrations/Butterfly'
 import { FloatingHearts } from '../../components/illustrations/FloatingHearts'
 import { MusicPlayer } from '../../components/audio/MusicPlayer'
 import { GiftBack, GiftFront, type GiftRefs } from './GiftBox'
@@ -131,8 +130,6 @@ export function GiftScene() {
         </>
       ) : (
         <div className="scroll-y relative z-10 h-full">
-          <Butterfly size={36} drift className="absolute z-[4]" style={{ left: '6%', top: '14%' }} />
-          <Butterfly size={28} drift delay={6} color="#A9D6F0" accent="#EAF4FB" className="absolute z-[4]" style={{ right: '8%', top: '26%' }} />
           <div className="mx-auto flex min-h-full w-full max-w-[460px] flex-col items-center px-gutter pt-safe" style={{ paddingBottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 84px)' }}>
             <motion.span
               initial={{ opacity: 0 }}

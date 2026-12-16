@@ -13,6 +13,8 @@ export const birthday = {
 
   /** Her nickname, shown under "Happy Birthday" */
   recipientName: 'Elyn',
+  /** Full name, shown small on the greeting card */
+  recipientFullName: 'Berlyn Tiara Hapsari',
   /** Your name */
   senderName: 'ur love',
   /** Her birthday, ISO "YYYY-MM-DD". Drives the calendar page ("The Day"). */
@@ -58,7 +60,7 @@ export const birthday = {
      * e.g. "628123456789". Leave empty to let her pick the chat herself.
      * Nothing is stored on a server: WhatsApp simply opens with her message ready.
      */
-    whatsappNumber: '628317951210',
+    whatsappNumber: '6283174951210',
     maxLength: 2000,
   },
 

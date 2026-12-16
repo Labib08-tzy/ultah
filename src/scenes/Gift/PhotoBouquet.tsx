@@ -51,19 +51,6 @@ export function PhotoBouquet({ onOpen }: PhotoBouquetProps) {
           transition={{ duration: 2 * k, ease: 'easeOut' }}
         />
 
-        {/* 04 wrapping paper unfurls behind, then melts into the finished bouquet */}
-        <motion.img
-          src={`${BASE}/paper.webp`}
-          alt=""
-          aria-hidden
-          draggable={false}
-          className="pointer-events-none absolute left-1/2 top-[2%] w-[80%] -translate-x-1/2 select-none"
-          style={{ filter: 'drop-shadow(0 18px 24px rgba(0,0,0,0.35))' }}
-          initial={{ opacity: 0, scale: 0.5, y: 60, rotate: -6 }}
-          animate={{ opacity: [0, 0.9, 0.9, 0], scale: [0.5, 0.95, 1.05, 1.12], y: [60, 0, -6, -10], rotate: [-6, 0, 0, 0] }}
-          transition={{ duration: 3.4 * k, times: [0, 0.35, 0.7, 1], ease: 'easeOut' }}
-        />
-
         {/* sway wrapper for the whole bouquet */}
         <motion.div
           className="absolute inset-0"
@@ -122,18 +109,6 @@ export function PhotoBouquet({ onOpen }: PhotoBouquetProps) {
           </motion.div>
         </motion.div>
 
-        {/* 02 satin bow: ties, then lifts away as the bouquet blooms */}
-        <motion.img
-          src={`${BASE}/bow.webp`}
-          alt=""
-          aria-hidden
-          draggable={false}
-          className="pointer-events-none absolute left-1/2 top-[46%] z-[60] w-[56%] -translate-x-1/2 select-none"
-          style={{ filter: 'drop-shadow(0 12px 18px rgba(0,0,0,0.45))' }}
-          initial={{ opacity: 0, y: -70, scale: 0.6, rotate: -12 }}
-          animate={{ opacity: [0, 1, 1, 0], y: [-70, 0, 0, -50], scale: [0.6, 1, 1, 1.25], rotate: [-12, 0, 0, 10] }}
-          transition={{ duration: 2.6 * k, times: [0, 0.3, 0.7, 1], ease: 'easeInOut' }}
-        />
       </div>
 
       {/* 03 loose polaroids resting in front, filled with real photos */}
