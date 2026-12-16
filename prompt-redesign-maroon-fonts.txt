@@ -1,0 +1,130 @@
+VISUAL REDESIGN — MAROON LUXURY EXPERIENCE
+
+Act as a senior UI/UX designer and frontend creative director.
+
+Redesign the existing website’s visual identity. The current burgundy
+palette feels too boring, flat, and generic. Create a sophisticated,
+expressive, premium visual experience inspired by the supplied Instagram
+reference.
+
+1. NEW COLOR IDENTITY
+
+Use this carefully selected palette:
+
+-   Primary Maroon: #5A1120
+-   Deep Wine: #350B14
+-   Rose Maroon: #7A2636
+-   Warm Cream: #F3E6D3
+-   Metallic Gold: #C9A14A
+
+Color hierarchy: - Maroon is the primary visual identity. - Deep Wine
+creates depth and atmospheric backgrounds. - Cream provides contrast and
+breathing space. - Gold is reserved for premium decorative details. -
+Rose Maroon creates subtle visual variation.
+
+Do not distribute colors randomly or make every section the same shade.
+
+2. TYPOGRAPHY SYSTEM — IMPORTANT
+
+Use a deliberate font system with these fonts:
+
+-   Coolvetica: Primary display font for large headlines, hero titles,
+    and short expressive headings. It should provide personality and a
+    distinctive editorial feel.
+-   Poppins: Body font for paragraphs, descriptions, navigation, labels,
+    and readable interface text. Use sensible weights; avoid making
+    every text bold.
+-   Tondu: Optional accent/display font for very short decorative words
+    or special section moments only. Use sparingly because its strong
+    character can overwhelm a layout.
+-   Bebas Neue: Optional alternative for compact uppercase labels,
+    dates, numbers, or small editorial accents. Do not use it for long
+    paragraphs.
+
+Recommended default pairing: - Headlines: Coolvetica. - Body and UI:
+Poppins. - Occasional decorative accent: Tondu OR Bebas Neue, only where
+it genuinely improves the composition.
+
+Do not use all four fonts equally. Keep the typography system consistent
+and restrained. If a font is not already available in the project,
+inspect the current font-loading setup and add it correctly using a
+reliable font source or locally available font files. Do not invent font
+file paths. Provide sensible fallbacks.
+
+Create a clear hierarchy between hero title, section headings, body
+copy, captions, navigation, and decorative text. Check letter spacing,
+line height, and responsive scaling. Preserve readability on mobile.
+
+3. DESIGN DIRECTION
+
+Create an elegant, cinematic, editorial-inspired design.
+
+The result should feel: - Sophisticated. - Warm and intimate. - Premium
+and carefully art-directed. - Emotionally expressive. - Visually
+memorable.
+
+Avoid the typical AI-generated website appearance.
+
+DO NOT: - Use generic purple-blue gradients. - Cover every section with
+the same color. - Add excessive glowing effects. - Use excessive
+glassmorphism. - Make every component a rounded card. - Add random
+decorative elements without purpose. - Overuse animations. - Make the
+design look like a generic SaaS landing page.
+
+4. VISUAL DEPTH
+
+Improve the visual composition through: - Layered maroon tones. - Subtle
+lighting and shadows. - Elegant typography hierarchy. - Carefully
+controlled negative space. - Fine decorative borders. - Soft texture
+where appropriate. - Sophisticated transitions between sections.
+
+Use gradients only when they genuinely improve the composition. Avoid
+obvious CSS gradient presets.
+
+5. INTERACTIONS AND ANIMATIONS
+
+Preserve the existing interaction concept while improving its visual
+presentation.
+
+Animations should feel smooth, intentional, and refined.
+
+Prioritize: - Smooth entrance transitions. - Elegant hover
+interactions. - Subtle depth and parallax where appropriate. -
+Consistent transition timing. - Smooth navigation between sections.
+
+Avoid unnecessary animations that affect performance.
+
+6. IMPLEMENTATION REQUIREMENTS
+
+Before making changes: 1. Inspect the entire existing project structure.
+2. Identify the current color system, CSS variables, components,
+font-loading setup, and styling architecture. 3. Understand the existing
+page structure and interactions. 4. Identify which elements currently
+make the website look flat or generic.
+
+Then implement the redesign directly into the existing project.
+
+IMPORTANT: - Do not rebuild the project from scratch. - Do not remove
+existing features. - Do not break existing navigation or interactions. -
+Preserve the existing content and website concept. - Refactor duplicated
+styling when necessary. - Create consistent reusable design tokens for
+colors and typography. - Ensure responsive behavior on desktop and
+mobile. - Optimize animations for smooth performance. - Do not introduce
+unnecessary dependencies.
+
+7. FINAL QUALITY CHECK
+
+After implementation: - Inspect every section. - Check color
+consistency. - Check font loading and typography consistency. - Check
+text contrast and readability. - Verify mobile responsiveness. - Verify
+all existing interactions. - Remove visual inconsistencies. - Make sure
+the final result looks intentionally designed rather than AI-generated.
+
+The goal is not simply to change burgundy into maroon.
+
+Transform the website into a visually rich, elegant, memorable
+experience with a distinctive MAROON, CREAM, AND GOLD identity and a
+strong Coolvetica + Poppins typography system.
+
+Take creative initiative, but maintain the original website’s purpose
+and personality.

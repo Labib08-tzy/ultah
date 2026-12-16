@@ -1,0 +1,109 @@
+/*
+  MAROON LUXURY DESIGN TOKENS
+  Colors are RGB channels so Tailwind can apply alpha modifiers (bg-bg/50, text-ink/70).
+
+  Core Palette:
+    Primary Maroon : #14295A  (20 42 86)
+    Deep Wine      : #0B1A3A  (11 26 58)
+    Rose Maroon    : #8E4F73  (142 79 115)
+    Warm Cream     : #EAF4FB  (234 244 251)
+    Metallic Gold  : #A9D6F0  (169 214 240)
+
+  Theme Variants (set via data-theme on SceneShell):
+    wine    -> Deep atmospheric wine (#0B1A3A) for intimate reveals & finale
+    maroon  -> Rich editorial maroon (#14295A) for celebrations & menu
+    rose    -> Warm rose maroon (#8E4F73) for expressive, warm sections
+    cream   -> Warm cream (#EAF4FB) for contrast, breathing space & editorial gallery
+*/
+:root,
+[data-theme='wine'],
+[data-theme='burgundy'] {
+  --c-bg: 11 26 58;          /* Deep Wine #0B1A3A */
+  --c-bg2: 20 42 86;         /* Primary Maroon #14295A */
+  --c-rose: 142 79 115;       /* Rose Maroon #8E4F73 */
+  --c-surface: 234 244 251;  /* Warm Cream #EAF4FB */
+  --c-ink: 234 244 251;      /* Warm Cream on dark */
+  --c-muted: 214 188 175;    /* Soft muted cream */
+  --c-accent: 142 79 115;     /* Rose Maroon #8E4F73 */
+  --c-gold: 169 214 240;      /* Metallic Gold #A9D6F0 */
+  --c-pink: 242 184 198;      /* Dusty Pink */
+  --c-leaf: 42 58 43;        /* Deep botanical olive */
+  --c-icy: 234 244 251;
+  --panel-bg: rgb(11 26 58 / 0.72);
+  --panel-border: rgb(169 214 240 / 0.28);
+  --glass: rgb(11 26 58 / 0.65);
+  --glass-border: rgb(169 214 240 / 0.26);
+}
+
+[data-theme='maroon'] {
+  --c-bg: 20 42 86;          /* Primary Maroon #14295A */
+  --c-bg2: 11 26 58;         /* Deep Wine #0B1A3A */
+  --c-rose: 142 79 115;       /* Rose Maroon #8E4F73 */
+  --c-surface: 234 244 251;  /* Warm Cream #EAF4FB */
+  --c-ink: 234 244 251;
+  --c-muted: 222 199 183;
+  --c-accent: 142 79 115;
+  --c-gold: 169 214 240;
+  --c-pink: 242 184 198;      /* Dusty Pink */
+  --c-leaf: 42 58 43;
+  --c-icy: 234 244 251;
+  --panel-bg: rgb(11 26 58 / 0.6);
+  --panel-border: rgb(169 214 240 / 0.3);
+  --glass: rgb(11 26 58 / 0.56);
+  --glass-border: rgb(169 214 240 / 0.28);
+}
+
+[data-theme='rose'] {
+  --c-bg: 142 79 115;         /* Rose Maroon #8E4F73 */
+  --c-bg2: 20 42 86;         /* Primary Maroon #14295A */
+  --c-rose: 11 26 58;        /* Deep Wine #0B1A3A */
+  --c-surface: 234 244 251;  /* Warm Cream #EAF4FB */
+  --c-ink: 234 244 251;
+  --c-muted: 230 208 192;
+  --c-accent: 20 42 86;
+  --c-gold: 169 214 240;
+  --c-pink: 242 184 198;      /* Dusty Pink */
+  --c-leaf: 42 58 43;
+  --c-icy: 234 244 251;
+  --panel-bg: rgb(11 26 58 / 0.55);
+  --panel-border: rgb(169 214 240 / 0.32);
+  --glass: rgb(11 26 58 / 0.5);
+  --glass-border: rgb(169 214 240 / 0.3);
+}
+
+[data-theme='cream'] {
+  --c-bg: 234 244 251;       /* Warm Cream #EAF4FB */
+  --c-bg2: 232 214 189;      /* Deeper Parchment Cream */
+  --c-rose: 142 79 115;       /* Rose Maroon #8E4F73 */
+  --c-surface: 251 245 236;  /* Soft Ivory Surface */
+  --c-ink: 11 26 58;         /* Deep Wine #0B1A3A */
+  --c-muted: 142 79 115;      /* Rose Maroon #8E4F73 */
+  --c-accent: 20 42 86;      /* Primary Maroon #14295A */
+  --c-gold: 169 214 240;      /* Metallic Gold #A9D6F0 */
+  --c-pink: 142 79 115;
+  --c-leaf: 42 58 43;
+  --c-icy: 234 244 251;
+  --panel-bg: rgb(251 245 236 / 0.88);
+  --panel-border: rgb(20 42 86 / 0.18);
+  --glass: rgb(251 245 236 / 0.85);
+  --glass-border: rgb(169 214 240 / 0.45);
+}
+
+/* Memories: Frozen Ice Blue (icy) */
+[data-theme='icy'] {
+  --c-bg: 217 240 250;       /* Powder Blue #D9F0FA */
+  --c-bg2: 191 231 245;      /* Ice Blue #BFE7F5 */
+  --c-rose: 69 107 145;      /* Light Navy #456B91 */
+  --c-surface: 248 252 255;  /* Snow White #F8FCFF */
+  --c-ink: 47 76 110;        /* Deep frost navy */
+  --c-muted: 69 107 145;
+  --c-accent: 69 107 145;
+  --c-gold: 111 168 206;     /* Frost accent */
+  --c-pink: 231 228 245;     /* Soft Lavender #E7E4F5 */
+  --c-leaf: 201 215 226;     /* Silver #C9D7E2 */
+  --c-icy: 191 231 245;
+  --panel-bg: rgb(248 252 255 / 0.9);
+  --panel-border: rgb(69 107 145 / 0.2);
+  --glass: rgb(248 252 255 / 0.82);
+  --glass-border: rgb(143 196 227 / 0.6);
+}

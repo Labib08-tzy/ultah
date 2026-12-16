@@ -1,0 +1,16 @@
+/* Local display & accent fonts (Coolvetica + Tondu) paired with Fontsource Poppins & Bebas Neue */
+@font-face {
+  font-family: 'Coolvetica';
+  src: url('/fonts/coolvetica.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tondu';
+  src: url('/fonts/tondu.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
