@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { SceneShell } from '../../components/layout/SceneShell'
 import { Backdrop } from '../../components/layout/Backdrop'
 import { Particles } from '../../components/animations/Particles'
-import { GreetingCard } from '../../components/envelope/GreetingCard'
 import { Envelope } from '../../components/envelope/Envelope'
 import { useScene } from '../../app/sceneContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -42,7 +41,7 @@ export function OpeningScene() {
     vibrate(16)
     setOpen(true)
     // first user tap = allowed to start the main song (it loops until another song is played)
-    if (audio.track?.id !== mainSong.id) void audio.play(mainSong, [mainSong])
+    if (audio.track?.id !== mainSong.id || !audio.playing) void audio.play(mainSong, [mainSong])
     if (camRef.current && !reduced) gsap.to(camRef.current, { scale: 1.16, duration: 3.4, ease: 'power2.inOut' })
     // the card slides out of the envelope, then rises & scales to the centre to be read in full
     cardTimer.current = window.setTimeout(() => setShowCard(true), reduced ? 1500 : 2500)
@@ -87,7 +86,13 @@ export function OpeningScene() {
               sealTone="gold"
               ariaLabel="Press the envelope"
               card={
-                <GreetingCard className="absolute inset-0 h-full w-full" />
+                <img
+                  src="/assets/envelope/greeting-card.webp"
+                  alt=""
+                  aria-hidden
+                  draggable={false}
+                  className="absolute inset-0 h-full w-full select-none object-cover object-top"
+                />
               }
             />
             </motion.div>
@@ -118,17 +123,18 @@ export function OpeningScene() {
             transition={{ duration: 0.5 }}
           >
             <span aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(60% 50% at 50% 50%, rgba(169,214,240,0.28), rgba(5,10,26,0.55) 80%)' }} />
-            <motion.div
-              role="img"
-              aria-label="Happy Birthday greeting card"
-              className="relative block overflow-hidden rounded-[6px]"
-              style={{ width: 'min(92vw, 560px)', boxShadow: '0 40px 80px -20px rgba(5,10,26,0.85), 0 0 0 1px rgba(169,214,240,0.5)' }}
+            <motion.img
+              src="/assets/envelope/greeting-card.webp"
+              alt="Happy Birthday greeting card"
+              width={1200}
+              height={1800}
+              draggable={false}
+              className="relative block select-none rounded-[6px]"
+              style={{ width: 'min(80vw, 330px, calc((100dvh - 120px) * 0.667))', height: 'auto', boxShadow: '0 40px 80px -20px rgba(5,10,26,0.85), 0 0 0 1px rgba(169,214,240,0.5)' }}
               initial={{ y: 140, scale: 0.42, rotate: -3, opacity: 0 }}
               animate={{ y: 0, scale: 1, rotate: 0, opacity: 1 }}
               transition={{ duration: reduced ? 0.5 : 1.5, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <GreetingCard className="w-full" />
-            </motion.div>
+            />
           </motion.button>
         )}
       </AnimatePresence>

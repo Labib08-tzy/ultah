@@ -13,8 +13,6 @@ export const birthday = {
 
   /** Her nickname, shown under "Happy Birthday" */
   recipientName: 'Elyn',
-  /** Full name, shown small on the greeting card */
-  recipientFullName: 'Berlyn Tiara Hapsari',
   /** Your name */
   senderName: 'ur love',
   /** Her birthday, ISO "YYYY-MM-DD". Drives the calendar page ("The Day"). */
@@ -64,15 +62,7 @@ export const birthday = {
     maxLength: 2000,
   },
 
-  /** Where the chibi artwork lives. Replace the files to change them. */
-  chibi: {
-    boy: '/assets/characters/layer-boy.webp',
-    girl: '/assets/characters/layer-girl.webp',
-    arm: '/assets/characters/layer-arm.webp',
-    faceBlink: '/assets/characters/face-blink.webp',
-    faceHappy: '/assets/characters/face-happy.webp',
-    roses: '/assets/flowers/roses-corner.webp',
-  },
+
 }
 
 export type BirthdayConfig = typeof birthday

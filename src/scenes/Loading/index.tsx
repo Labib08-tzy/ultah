@@ -26,9 +26,8 @@ const BUBBLES = [
 export function LoadingScene() {
   const { next } = useScene()
   const reduced = useReducedMotion()
-  const art = birthday.chibi
   const { progress: real, done } = usePreload({
-    images: [art.boy, art.girl, art.arm, art.faceBlink, art.faceHappy],
+    images: ['/assets/frames/idle-boy-0.webp', '/assets/frames/idle-girl-0.webp'],
     fonts: [
       '400 24px "Coolvetica"',
       '400 16px "Poppins"',

@@ -1,12 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { motion } from 'framer-motion'
 import { SceneShell } from '../../components/layout/SceneShell'
 import { Backdrop } from '../../components/layout/Backdrop'
 import { Particles } from '../../components/animations/Particles'
-import { FloatingHearts } from '../../components/illustrations/FloatingHearts'
 import { MusicPlayer } from '../../components/audio/MusicPlayer'
-import { GiftBack, GiftFront, type GiftRefs } from './GiftBox'
+import { Frames } from '../../components/characters/Frames'
 import { PhotoBouquet } from './PhotoBouquet'
 import { PhotoLightbox } from '../../components/scrapbook/PhotoLightbox'
 import { memories } from '../../config/memories'
@@ -15,81 +14,24 @@ import { birthday } from '../../config/birthday'
 import { birthdaySong } from '../../config/playlist'
 import { vibrate } from '../../utils/utils'
 
-type Phase = 'intro' | 'idle' | 'opening'
-
-/**
- * Gift page: Maroon & Metallic Gold 3D gift box reveal -> Warm Cream & Maroon bouquet + birthday song.
- */
+/** Kado -> buket foto + lagu ulang tahun. */
 export function GiftScene() {
   const reduced = useReducedMotion()
-  const [phase, setPhase] = useState<Phase>('intro')
+  const [opening, setOpening] = useState(false)
   const [stage, setStage] = useState<'box' | 'bouquet'>('box')
   const [celebrate, setCelebrate] = useState(false)
+  const [frame, setFrame] = useState(0)
   const [openId, setOpenId] = useState<string | null>(null)
-  const [scale, setScale] = useState(1)
-  const refs = useRef<GiftRefs>({ lid: null, bow: null, lidBands: null, frontBand: null, floorLight: null })
-  const zoomRef = useRef<HTMLDivElement>(null)
-  const boxRef = useRef<HTMLDivElement>(null)
-  const spotRef = useRef<HTMLDivElement>(null)
-  const glowRef = useRef<HTMLDivElement>(null)
-  const flashRef = useRef<HTMLDivElement>(null)
-  const hintRef = useRef<HTMLDivElement>(null)
-  const tlRef = useRef<gsap.core.Timeline | null>(null)
-
-  const setRef = useCallback((k: keyof GiftRefs, el: HTMLDivElement | null) => {
-    refs.current[k] = el
-  }, [])
-
-  useEffect(() => {
-    const fit = () => setScale(Math.min(1, (window.innerWidth - 24) / 320))
-    fit()
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
-  }, [])
-
-  useEffect(() => {
-    if (stage !== 'box') return
-    const ctx = gsap.context(() => {
-      gsap.set(refs.current.lid, { rotationX: 0 })
-      const dur = reduced ? 0.6 : 2.5
-      gsap.fromTo(boxRef.current, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: dur, ease: 'power2.out' })
-      gsap.fromTo(spotRef.current, { opacity: 0 }, { opacity: 1, duration: dur + 0.6, ease: 'power1.out' })
-      if (!reduced) gsap.fromTo(zoomRef.current, { scale: 0.82 }, { scale: 1.02, duration: 9, ease: 'sine.out' })
-      else gsap.set(zoomRef.current, { scale: 1 })
-      gsap.fromTo(hintRef.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 1, delay: dur + 0.2 })
-    })
-    const t = window.setTimeout(() => setPhase((p) => (p === 'intro' ? 'idle' : p)), reduced ? 700 : 2700)
-    return () => {
-      window.clearTimeout(t)
-      ctx.revert()
-    }
-  }, [reduced, stage])
-
-  useEffect(() => () => void tlRef.current?.kill(), [])
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
 
   const open = () => {
-    if (phase === 'opening') return
-    setPhase('opening')
+    if (opening) return
+    setOpening(true)
     vibrate(18)
-    const r = refs.current
-    const k = reduced ? 0.45 : 1
-    const tl = gsap.timeline()
-    tlRef.current = tl
-    tl.to(hintRef.current, { opacity: 0, duration: 0.4 }, 0)
-    tl.to(r.bow, { rotation: 4, duration: 0.12, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 0.1)
-    tl.to(r.bow, { y: -110, rotation: 22, opacity: 0, duration: 1.5 * k, ease: 'power2.in' }, 0.8)
-    tl.to(r.lidBands, { opacity: 0, z: 22, duration: 1.1 * k, ease: 'power1.in' }, 0.9)
-    tl.to(r.frontBand, { opacity: 0, y: 46, z: 12, duration: 1.1 * k, ease: 'power1.in' }, 0.9)
-    tl.to(r.lid, { rotationX: 136, duration: 1.8 * k, ease: 'power3.inOut' }, 2.1 * k)
-    tl.to(r.lid, { rotationX: 126, duration: 0.7, ease: 'sine.out' }, '>-0.1')
-    tl.to(r.floorLight, { opacity: 1, duration: 1.2 * k }, 3.2 * k)
-    tl.to(glowRef.current, { opacity: 1, scale: 1.1, duration: 2.2 * k, ease: 'power2.out' }, 3.2 * k)
-    tl.call(() => setCelebrate(true), [], 3.5 * k)
-    if (!reduced) tl.to(zoomRef.current, { scale: 1.2, duration: 4.4, ease: 'sine.inOut' }, 2.2)
-    const at = 5.2 * k + (reduced ? 0 : 0.4)
-    tl.to(flashRef.current, { opacity: 1, duration: 0.9, ease: 'power2.in' }, at)
-    tl.call(() => setStage('bouquet'), [], at + 0.95)
-    tl.to(flashRef.current, { opacity: 0, duration: 1.35, ease: 'power1.out' }, at + 1.05)
+    const step = reduced ? 120 : 380
+    for (let i = 1; i <= 5; i++) timers.current.push(window.setTimeout(() => setFrame(i), i * step))
+    timers.current.push(window.setTimeout(() => { setCelebrate(true); setStage('bouquet') }, 5 * step + (reduced ? 300 : 1300)))
   }
 
   return (
@@ -102,32 +44,18 @@ export function GiftScene() {
       )}
 
       {stage === 'box' ? (
-        <>
-          <div ref={spotRef} aria-hidden className="pointer-events-none absolute inset-0 z-[1] opacity-0" style={{ background: 'radial-gradient(58% 42% at 50% 54%, rgba(169,214,240,0.2) 0%, rgba(234,244,251,0) 72%)' }} />
-          <div ref={glowRef} aria-hidden className="pointer-events-none absolute inset-0 z-[2] opacity-0" style={{ background: 'radial-gradient(55% 45% at 50% 50%, rgba(250,242,230,0.95) 0%, rgba(169,214,240,0.45) 35%, rgba(169,214,240,0) 70%)' }} />
-          <div className="absolute inset-0 z-[4] flex items-center justify-center">
-            <div ref={zoomRef} className="relative" style={{ width: 340, height: 440, maxWidth: '100%', transformOrigin: '50% 55%' }}>
-              <div ref={boxRef} className="absolute inset-0 opacity-0" style={{ transform: 'translateZ(0)' }}>
-                <div aria-hidden className="absolute left-1/2 top-[63%] h-12 w-[78%] -translate-x-1/2 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(0,0,0,0.65), rgba(0,0,0,0))' }} />
-                <div className="absolute inset-0" style={{ perspective: 1100, perspectiveOrigin: '50% 40%' }}>
-                  <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-24deg) rotateY(-14deg)' }}>
-                    <GiftBack setRef={setRef} />
-                  </div>
-                </div>
-                <div className="absolute inset-0" style={{ perspective: 1100, perspectiveOrigin: '50% 40%' }}>
-                  <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-24deg) rotateY(-14deg)' }}>
-                    <GiftFront setRef={setRef} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button type="button" aria-label="Open the gift" onClick={open} disabled={phase === 'opening'} className="absolute inset-0 z-[8] cursor-pointer bg-transparent" />
-          <div ref={hintRef} className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] flex flex-col items-center opacity-0" style={{ paddingBottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 82px)' }}>
-            <span className="font-label text-[12px] tracking-[0.28em] text-gold">Chapter 04 · Surprise</span>
-            <p className="anim-float mt-1 font-display text-[26px] font-normal tracking-[-0.01em] text-cream">{birthday.texts.giftHint}</p>
-          </div>
-        </>
+        <div className="absolute inset-0 z-[4] flex flex-col items-center justify-center px-gutter" style={{ paddingBottom: 70 }}>
+          <span className="font-label text-[12px] tracking-[0.28em] text-gold">Chapter 04 · Surprise</span>
+          <p className="mt-1 font-display text-[28px] text-cream">{birthday.texts.giftHint}</p>
+          <button type="button" aria-label="Open the gift" onClick={open} disabled={opening} className="mt-6 w-[min(92vw,400px)]">
+            <motion.span className="block" animate={opening || reduced ? { y: 0 } : { y: [0, -6, 0] }} transition={{ duration: 3, repeat: opening ? 0 : Infinity }}>
+              <Frames name="gift" count={6} index={frame} className="w-full" />
+            </motion.span>
+          </button>
+          <button type="button" onClick={open} disabled={opening} className="mt-6 rounded-full border-2 border-[#14295A] bg-[#FBF2DE] px-8 py-3 font-sans text-[15px] font-semibold text-[#14295A] shadow-lg active:scale-95">
+            Open the Gift!
+          </button>
+        </div>
       ) : (
         <div className="scroll-y relative z-10 h-full">
           <div className="mx-auto flex min-h-full w-full max-w-[460px] flex-col items-center px-gutter pt-safe" style={{ paddingBottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 84px)' }}>
@@ -171,7 +99,6 @@ export function GiftScene() {
 
       <PhotoLightbox memories={memories} openId={openId} onChange={setOpenId} zoom={null} />
 
-      <div ref={flashRef} aria-hidden className="pointer-events-none absolute inset-0 z-[40] opacity-0" style={{ background: 'radial-gradient(circle at 50% 45%, #F4FAFE 0%, #EAF4FB 60%, #C7DFF0 100%)' }} />
     </SceneShell>
   )
 }

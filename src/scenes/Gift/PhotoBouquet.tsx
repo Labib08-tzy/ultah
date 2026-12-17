@@ -19,7 +19,7 @@ interface PhotoBouquetProps {
 
 /**
  * Photo bouquet built from the separate layers in public/assets/gift/bouquet:
- * paper -> bow (unties) -> main bouquet rises -> real photos pop into every frame
+ * main bouquet rises -> real photos pop into every frame
  * -> loose polaroids settle in. Every frame is tappable.
  */
 export function PhotoBouquet({ onOpen }: PhotoBouquetProps) {

@@ -28,8 +28,7 @@ export default {
         label: ['"Bebas Neue"', '"Poppins"', 'sans-serif'],
         accent: ['"Tondu"', '"Coolvetica"', 'sans-serif'],
         script: ['"Coolvetica"', '"Poppins"', 'system-ui', 'sans-serif'],
-        hand: ['"Patrick Hand"', '"Poppins"', 'system-ui', 'sans-serif'],
-        brush: ['"Pacifico"', '"Coolvetica"', 'cursive'],
+        hand: ['"Poppins"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         editorial: '0 24px 48px -20px rgba(5, 10, 26, 0.72), 0 0 0 1px rgba(169, 214, 240, 0.22)',

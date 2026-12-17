@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { SceneShell } from '../../components/layout/SceneShell'
 import { Backdrop } from '../../components/layout/Backdrop'
 import { Particles } from '../../components/animations/Particles'
 import { ChibiCouple } from '../../components/characters/ChibiCouple'
+import { Frames } from '../../components/characters/Frames'
 import { Cake } from '../../components/illustrations/Cake'
 import { Butterfly } from '../../components/illustrations/Butterfly'
 import { CardFrame } from '../../components/ui/CardFrame'
@@ -20,6 +21,11 @@ export function BirthdayScene() {
   const [wish, setWish] = useState(false)
   const [showNext, setShowNext] = useState(false)
 
+  /** null = berdiri berdua; angka = frame tiup lilin */
+  const [shot, setShot] = useState<number | null>(null)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
+
   useEffect(() => {
     const t = window.setTimeout(() => setShowNext(true), 2200)
     return () => window.clearTimeout(t)
@@ -27,8 +33,22 @@ export function BirthdayScene() {
 
   const blow = () => {
     vibrate(10)
-    setLit((v) => !v)
-    setWish(true)
+    if (shot !== null) {
+      if (shot < 5) return
+      setShot(null)
+      setLit(true)
+      setWish(false)
+      return
+    }
+    setShot(0)
+    ;[450, 850, 1350, 1700, 2150].forEach((ms, i) =>
+      timers.current.push(
+        window.setTimeout(() => {
+          setShot(i + 1)
+          if (i === 2) { setLit(false); setWish(true) }
+        }, ms),
+      ),
+    )
   }
 
   return (
@@ -81,16 +101,20 @@ export function BirthdayScene() {
                   paddingBottom: '15%',
                 }}
               >
-                <div className="relative">
-                  <ChibiCouple />
+                <div className="relative mx-auto w-[86%]">
+                  <div className={shot === null ? '' : 'invisible'}>
+                    <ChibiCouple onTap={blow} />
+                    <button type="button" onClick={blow} aria-label="Blow out the candles" className="absolute left-1/2 z-[3] -translate-x-1/2 active:scale-95" style={{ bottom: '-12%', width: '38%' }}>
+                      <Cake size={170} lit={lit} className="h-auto w-full drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)]" />
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={blow}
-                    aria-label={lit ? 'Blow out the candles' : 'Light the candles again'}
-                    className="absolute left-1/2 z-[3] -translate-x-1/2 active:scale-95"
-                    style={{ bottom: '-14%', width: '36%', transition: 'transform .2s' }}
+                    aria-label="Candle moment"
+                    className={`absolute inset-x-[-8%] bottom-[-10%] ${shot === null ? 'invisible' : ''}`}
                   >
-                    <Cake size={170} lit={lit} className="h-auto w-full drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)]" />
+                    <Frames name="blow" count={6} index={shot ?? 0} className="w-full" />
                   </button>
                 </div>
               </motion.div>

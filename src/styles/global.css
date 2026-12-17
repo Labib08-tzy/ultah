@@ -428,3 +428,23 @@ html[data-perf='low'] .mem-orb { animation-duration: 15s; }
     animation: none !important;
   }
 }
+
+/* kejar-kejaran: ke kanan sampai tembus layar, lalu balik ke kiri */
+.chase-track { animation: chase-move 12s linear infinite; }
+.chase-flip { animation: chase-flip 12s steps(1, end) infinite; }
+@keyframes chase-move {
+  0% { transform: translateX(-140px); }
+  50% { transform: translateX(100vw); }
+  100% { transform: translateX(-140px); }
+}
+@keyframes chase-flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .chase-track { animation: none; transform: translateX(24px); }
+  .chase-flip { animation: none; }
+}
+
+/* kertas surat: merah muda bergaris dan berhati, sesuai referensi */
+.letter-paper {
+  background-color: #ecc3e6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='130'%3E%3Cg stroke='white' stroke-opacity='.55'%3E%3Cpath d='M14 0V130M46 0V130M74 0V130'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='.85'%3E%3Cpath d='M14 34c-9-6-6-13 0-8 6-5 9 2 0 8z'/%3E%3Cpath d='M46 98c-9-6-6-13 0-8 6-5 9 2 0 8z'/%3E%3Cpath d='M74 62c-7-5-5-10 0-6 5-4 7 1 0 6z'/%3E%3C/g%3E%3C/svg%3E");
+}
