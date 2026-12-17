@@ -13,6 +13,7 @@ export const birthday = {
 
   /** Her nickname, shown under "Happy Birthday" */
   recipientName: 'Elyn',
+  recipientFullName: 'Berlyn Tiara Hapsari',
   /** Your name */
   senderName: 'ur love',
   /** Her birthday, ISO "YYYY-MM-DD". Drives the calendar page ("The Day"). */
